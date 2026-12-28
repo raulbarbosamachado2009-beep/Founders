@@ -1737,8 +1737,8 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
     // cada ação tem seu som; os botões de chamada e de avançar usam o toque principal
     const S = {
       cta: () => shot('cta'), soft: () => shot('tap'), press: () => shot('tap'),
-      fine: () => shot('next'), back: () => shot('back'), select: () => shot('select'),
-      close: () => shot('close'), error: () => shot('error'), done: () => shot('done'), next: () => shot('next')
+      fine: () => shot('select'), back: () => shot('back'), select: () => shot('select'),
+      close: () => shot('close'), error: () => shot('error'), done: () => shot('done'), next: () => shot('select')
     };
     const play = (name) => {
       if (!on || !S[name]) return;
