@@ -4,22 +4,26 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#000000">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Founder's — Agência</title>
-<meta name="description" content="Founder's: sites, sistemas internos, automações e atendimento para empresas.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
+<title>Founder's | Sites, sistemas, automações e atendimento para empresas</title>
+<meta name="description" content="A Founder's é uma agência de São Paulo que cria sites, sistemas internos, automações e atendimento sob medida para empresas venderem mais e perderem menos tempo. +250 projetos entregues.">
+<meta name="author" content="Founder's">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Founder's">
+<meta property="og:title" content="Founder's | Sites, sistemas, automações e atendimento para empresas">
+<meta property="og:description" content="Agência de São Paulo. Sites, sistemas internos, automações e atendimento sob medida. +250 projetos entregues.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Founder's","description":"Agência que cria sites, sistemas internos, automações e atendimento sob medida para empresas.","foundingDate":"2024","telephone":"+55 11 96461-7878","address":{"@type":"PostalAddress","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"},"areaServed":"BR","knowsAbout":["Criação de sites","Sistemas internos","Automação de processos","Atendimento ao cliente"]}</script>
 <link rel="preload" href="assets/fonts/sf-display-500.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/*
-  VOICE   confiante, limpo, pouco ruído
-  IDEA    o "seu setup": a foto ocupa o hero inteiro, escurecida da esquerda para a direita
-  PICTURE foto deslocada à direita, preto forte na esquerda e fraco na direita
-  COLOUR  preto + laranja sólido como único acento; página clara/escura abaixo do hero
-  TYPE    SF Pro Display/Text (pesos leves); palavra-chave "Você" em Instrument Serif itálica
-*/
+/* Founder's: site institucional. Base preta e grafite, texto branco e dourado como único destaque. Tipografia SF Pro. */
 
 /* ---------- Fontes SF Pro (do repositório indicado) ---------- */
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/newsreader-latin-ext-400-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/newsreader-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"SF Pro Display";src:url(assets/fonts/sf-display-300.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:"SF Pro Display";src:url(assets/fonts/sf-display-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"SF Pro Display";src:url(assets/fonts/sf-display-500.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -1196,6 +1200,37 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
   .chip:active{transform:scale(.97)}
 }
 
+/* ── Credibilidade: link de pular, rodapé, privacidade ── */
+.skip{position:fixed;left:16px;top:-60px;z-index:2147483000;padding:12px 18px;border-radius:999px;background:#d4af37;color:#1a1405;font:500 15px/1 var(--text);text-decoration:none;transition:top .2s}
+.skip:focus{top:16px}
+.ft{position:relative;background:#050505;color:rgba(255,255,255,.7);font:300 15px/1.6 var(--text)}
+.ft::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#d4af37 50%,transparent);opacity:.7}
+.ft__in{max-width:1120px;margin:0 auto;padding:clamp(48px,6vw,80px) clamp(20px,4vw,40px) 28px}
+.ft__top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(28px,5vw,72px)}
+.ft__brand img{display:block;width:40px;height:auto;filter:invert(1)}
+.ft__brand p{margin:18px 0 0;max-width:34ch;color:rgba(255,255,255,.62)}
+.ft h2{margin:0 0 16px;font:500 15px/1.2 var(--text);color:#fff;letter-spacing:0}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ft a,.ft button.ft__link{color:rgba(255,255,255,.72);text-decoration:none;transition:color .2s}
+.ft a:hover,.ft button.ft__link:hover{color:#e3c566}
+.ft button.ft__link{padding:0;border:0;background:none;font:inherit;cursor:inherit;text-align:left}
+.ft a:focus-visible,.ft button.ft__link:focus-visible{outline:2px solid #d4af37;outline-offset:4px;border-radius:4px}
+.ft__bar{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;margin-top:clamp(36px,5vw,56px);padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:13.5px;color:rgba(255,255,255,.5)}
+@media (max-width:820px){
+  .ft__top{grid-template-columns:minmax(0,1fr);gap:32px}
+  .ft__in{padding-bottom:118px}
+}
+.pv{width:min(560px,calc(100vw - 32px));max-height:min(86vh,640px);padding:0;border:1px solid rgba(255,255,255,.14);border-radius:22px;background:#0b0b0c;color:rgba(255,255,255,.78);box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:auto}
+.pv::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(6px)}
+.pv__in{padding:28px clamp(22px,4vw,34px) 30px;font:300 15.5px/1.65 var(--text)}
+.pv h2{margin:0 0 14px;font:500 1.5rem/1.2 var(--display);letter-spacing:-.02em;color:#fff}
+.pv p{margin:0 0 12px}
+.pv__x{position:sticky;top:0;float:right;margin:14px 14px 0 0;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font:400 20px/1 var(--text);cursor:inherit}
+.pv__x:hover{background:rgba(255,255,255,.2)}
+.pv__x:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+.bf-note{margin:14px 0 0;font:300 13px/1.5 var(--text);color:#6b6b73}
+.bf-note button{padding:0;border:0;background:none;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:inherit}
+
 /* ============ Escale (lista editorial) ============ */
 .e3{position:relative;isolation:isolate;background:#fbf9f4;color:#121212;padding:clamp(72px,9vw,120px) 0 clamp(72px,8vw,112px);
   background-image:linear-gradient(rgba(18,18,18,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(18,18,18,.04) 1px,transparent 1px);background-size:72px 72px;background-position:center top}
@@ -1234,6 +1269,7 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
 </style>
 </head>
 <body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="nav" id="nav">
   <a class="nav__logo" href="#hero" aria-label="Founder's — início">
@@ -1256,7 +1292,7 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
   </div>
 </header>
 
-<main>
+<main id="conteudo">
   <section class="hero" id="hero" aria-labelledby="hero-title" data-nav-dark>
     <img class="hero__bg" src="assets/img/hero-obra.jpg" decoding="async" fetchpriority="high" alt="" aria-hidden="true">
 
@@ -1423,6 +1459,50 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
   </section>
 </main>
 
+<footer class="ft">
+  <div class="ft__in">
+    <div class="ft__top">
+      <div class="ft__brand">
+        <img src="assets/img/logo.png" alt="Founder's" width="351" height="392" loading="lazy" decoding="async">
+        <p>Sites, sistemas internos, automações e atendimento sob medida para empresas, direto de São Paulo.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <h2>Navegação</h2>
+        <ul>
+          <li><a href="#hero">Início</a></li>
+          <li><a href="#sobre">Escale</a></li>
+          <li><a href="#quem-somos">Quem somos</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#motivo">Motivo</a></li>
+          <li><a href="#necessidade">Necessidade</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Contato</h2>
+        <ul>
+          <li><a href="https://wa.me/5511964617878" target="_blank" rel="noopener">WhatsApp (11) 96461-7878</a></li>
+          <li>São Paulo, SP</li>
+          <li>Desde 2024</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft__bar">
+      <span>© 2024–2026 Founder's. Todos os direitos reservados.</span>
+      <button class="ft__link" type="button" id="open-privacidade" aria-haspopup="dialog">Privacidade</button>
+    </div>
+  </div>
+</footer>
+
+<dialog class="pv" id="privacidade" aria-labelledby="pv-title">
+  <button class="pv__x" type="button" id="close-privacidade" aria-label="Fechar">×</button>
+  <div class="pv__in">
+    <h2 id="pv-title">Privacidade</h2>
+    <p>Este site não usa cookies de rastreamento, não tem anúncios e não envia dados a serviços de terceiros enquanto você navega.</p>
+    <p>O briefing é montado no seu navegador. Só é enviado quando você toca em enviar pelo WhatsApp, e nada fica guardado neste site.</p>
+    <p>As informações que você nos mandar são usadas apenas para responder ao seu contato e preparar a proposta. Para pedir a exclusão delas, fale com a gente pelo mesmo WhatsApp.</p>
+  </div>
+</dialog>
+
 <dialog class="bf" id="briefing" aria-labelledby="bf-title" tabindex="-1">
   <div class="bf__body">
     <h2 id="bf-title" class="sr-only">Briefing</h2>
@@ -1497,6 +1577,7 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
           <label class="bf-opt"><input type="radio" name="investimento" value="Acima de R$ 15 mil" required>Acima de R$&nbsp;15&nbsp;mil</label>
       </fieldset>
       <p class="bf-error" id="bf-investimento-err"></p>
+      <p class="bf-note">Ao gerar o briefing, você escolhe se envia pelo WhatsApp. Usamos as informações só para responder ao seu contato. <button type="button" data-open-privacidade>Saiba mais</button></p>
       <div class="bf-actions">
         <button class="bf-btn bf-btn--ghost" type="button" data-back>Voltar</button>
         <button class="bf-btn" type="submit" id="bf-finish">Gerar briefing</button>
@@ -1590,6 +1671,19 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
       addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
       addEventListener('resize', upd);
       upd();
+    }
+  }
+
+
+  // Privacidade: janela simples aberta pelo rodapé e pelo aviso do briefing
+  {
+    const pv = document.getElementById('privacidade');
+    if (pv) {
+      const open = () => { if (!pv.open) pv.showModal(); };
+      document.getElementById('open-privacidade').addEventListener('click', open);
+      document.querySelectorAll('[data-open-privacidade]').forEach(b => b.addEventListener('click', open));
+      document.getElementById('close-privacidade').addEventListener('click', () => pv.close());
+      pv.addEventListener('click', e => { if (e.target === pv) pv.close(); });
     }
   }
 

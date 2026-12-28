@@ -66,6 +66,8 @@ Este repositório é o **site institucional** da agência: uma página única, r
 | **Cursor próprio** | No computador, cursor com movimento "pesado" (inércia) e quatro estados: seta, mão, texto e bloqueado. |
 | **Animações discretas** | Entradas de 0,4 a 0,6 s, com intervalo curto entre itens. Quem ativa "reduzir movimento" no sistema vê tudo parado. |
 | **Mobile de verdade** | Layout pensado para o celular, sem rolagem horizontal, com barra de navegação inferior. |
+| **Credibilidade** | Rodapé com contato e localização, aviso de privacidade, ícone da aba, título e descrição para buscadores, dados estruturados e link para pular ao conteúdo. |
+| **Privacidade** | Sem cookies de rastreamento, sem anúncios e sem fontes ou scripts de terceiros: o briefing só sai do navegador quando o visitante envia pelo WhatsApp. |
 | **Sem dependências** | HTML, CSS e JavaScript puros, num único arquivo. Sem build, sem framework, sem pacotes. |
 
 ## Estrutura
@@ -73,8 +75,11 @@ Este repositório é o **site institucional** da agência: uma página única, r
 ```text
 .
 ├── index.html            # o site inteiro: marcação, estilos e scripts
+├── 404.html              # página de erro no mesmo estilo
+├── robots.txt
 ├── assets/
-│   ├── fonts/            # fontes locais
+│   ├── fonts/            # fontes locais (nenhum pedido a servidores de terceiros)
+│   ├── icons/            # ícone da aba e do celular
 │   ├── img/              # fotos, pôsteres dos projetos e imagens das seções
 │   ├── video/            # vídeos dos cartões de projeto
 │   └── cursor/           # imagens do cursor (seta, mão, texto, bloqueado)
