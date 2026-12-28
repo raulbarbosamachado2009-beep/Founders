@@ -1688,69 +1688,48 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
     }
   }
 
-  // Sons de interface: sintetizados no navegador (Web Audio), sem arquivos de áudio.
-  // Referências: ruido/Cuelume (Codrops), UI SFX e guias de som de UI: volume baixo, só após clique, nada em hover.
+  // Sons de interface: efeitos curtos gerados com ElevenLabs (assets/sounds), todos no mesmo estilo:
+  // toque fino, cristalino e seco. Só tocam após clique, nunca no passar do mouse.
   const fx = (() => {
-    let ctx = null, bus = null, on = true;
+    let ctx = null, on = true;
     try { on = localStorage.getItem('founders-som') !== 'off'; } catch (e) {}
     const AC = window.AudioContext || window.webkitAudioContext;
-    const init = () => {
-      if (ctx || !AC) return ctx;
-      try {
-        ctx = new AC();
-        const comp = ctx.createDynamicsCompressor();
-        comp.threshold.value = -20; comp.knee.value = 24; comp.ratio.value = 5; comp.attack.value = .003; comp.release.value = .2;
-        const master = ctx.createGain(); master.gain.value = .34;
-        master.connect(comp); comp.connect(ctx.destination);
-        // sala curta: dá brilho de vidro sem deixar o som "molhado"
-        const len = Math.floor(ctx.sampleRate * .85), ir = ctx.createBuffer(2, len, ctx.sampleRate);
-        for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.4); }
-        const conv = ctx.createConvolver(); conv.buffer = ir;
-        const wet = ctx.createGain(); wet.gain.value = .26; conv.connect(wet); wet.connect(master);
-        bus = ctx.createGain(); bus.connect(master); bus.connect(conv);
-      } catch (e) { ctx = null; }
-      return ctx;
-    };
-    // nota de "vidro": fundamental + parciais, ataque rápido e decaimento suave
-    const bell = (f, t, dur, vol) => {
-      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 7000; lp.connect(bus);
-      [[1, 1], [2.01, .22], [2.76, .08]].forEach(([m, g]) => {
-        const o = ctx.createOscillator(), a = ctx.createGain();
-        o.type = 'sine'; o.frequency.value = f * m;
-        const t0 = ctx.currentTime + t;
-        a.gain.setValueAtTime(0.0001, t0);
-        a.gain.exponentialRampToValueAtTime(vol * g, t0 + .006);
-        a.gain.exponentialRampToValueAtTime(0.0001, t0 + dur / (m > 2 ? 2.2 : 1));
-        o.connect(a); a.connect(lp); o.start(t0); o.stop(t0 + dur + .05);
+    const FILE = { tap: 'tap', body: 'body', back: 'back', select: 'select', close: 'close', error: 'error', done: 'done' };
+    const VOL = { tap: .5, body: .5, back: .45, select: .42, close: .45, error: .45, done: .5 };
+    const buf = {}, tags = {}, raw = {};
+    // baixa os arquivos assim que a página carrega (são pequenos); decodifica no primeiro toque
+    Object.keys(FILE).forEach(k => {
+      raw[k] = fetch('assets/sounds/' + FILE[k] + '.mp3').then(r => r.arrayBuffer()).catch(() => null);
+    });
+    const load = () => {
+      if (!ctx) return;
+      Object.keys(FILE).forEach(k => {
+        raw[k].then(ab => {
+          if (!ab) throw 0;
+          return new Promise((ok, no) => ctx.decodeAudioData(ab, ok, no));
+        }).then(b => { buf[k] = b; })
+          .catch(() => { tags[k] = new Audio('assets/sounds/' + FILE[k] + '.mp3'); tags[k].preload = 'auto'; });
       });
     };
-    // toque seco: ruído filtrado bem curto, dá a sensação de tecla
-    const tick = (t, vol, hz) => {
-      const n = Math.floor(ctx.sampleRate * .03), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
-      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
-      const src = ctx.createBufferSource(); src.buffer = b;
-      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = hz || 3200; bp.Q.value = 1.1;
-      const g = ctx.createGain(); g.gain.value = vol;
-      src.connect(bp); bp.connect(g); g.connect(bus); src.start(ctx.currentTime + t);
+    const init = () => {
+      if (ctx || !AC) return ctx;
+      try { ctx = new AC(); load(); } catch (e) { ctx = null; }
+      return ctx;
     };
-    // corpo grave curto, como um toque em madeira
-    const thock = (t, f0, f1, vol) => {
-      const o = ctx.createOscillator(), a = ctx.createGain(), t0 = ctx.currentTime + t;
-      o.type = 'sine'; o.frequency.setValueAtTime(f0, t0); o.frequency.exponentialRampToValueAtTime(f1, t0 + .08);
-      a.gain.setValueAtTime(0.0001, t0); a.gain.exponentialRampToValueAtTime(vol, t0 + .005); a.gain.exponentialRampToValueAtTime(0.0001, t0 + .1);
-      o.connect(a); a.connect(bus); o.start(t0); o.stop(t0 + .12);
+    const shot = (k) => {
+      if (buf[k]) {
+        const src = ctx.createBufferSource(), g = ctx.createGain();
+        src.buffer = buf[k]; g.gain.value = VOL[k] || .5;
+        src.connect(g); g.connect(ctx.destination); src.start();
+      } else if (tags[k]) {
+        const a = tags[k].cloneNode(); a.volume = VOL[k] || .5; a.play().catch(() => {});
+      }
     };
+    // cada ação tem seu som; os botões de chamada e de avançar usam o toque principal
     const S = {
-      cta:    () => { tick(0, .32, 3000); thock(0, 220, 130, .4); },
-      soft:   () => { tick(0, .26, 2800); },
-      fine:   () => { bell(2349.32, 0, .22, .13); bell(3135.96, .012, .32, .09); tick(0, .1, 6500); },
-      press:  () => { tick(0, .45, 3000); thock(0, 190, 110, .42); },
-      back:   () => { tick(0, .35, 2200); thock(0, 150, 90, .38); bell(440, .01, .3, .16); },
-      next:   () => { bell(783.99, 0, .45, .26); bell(1174.66, .065, .65, .2); },
-      select: () => { tick(0, .28, 4200); bell(1046.5, 0, .2, .2); },
-      close:  () => { tick(0, .22, 2400); thock(0, 160, 95, .32); },
-      error:  () => { thock(0, 170, 105, .5); bell(207.65, 0, .3, .1); },
-      done:   () => { bell(783.99, 0, .45, .16); }
+      cta: () => shot('tap'), soft: () => shot('tap'), press: () => shot('tap'),
+      fine: () => shot('body'), back: () => shot('back'), select: () => shot('select'),
+      close: () => shot('close'), error: () => shot('error'), done: () => shot('done'), next: () => shot('body')
     };
     const play = (name) => {
       if (!on || !S[name]) return;
@@ -1759,7 +1738,7 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
     };
     // quem toca é o clique (ou Enter/Espaço no teclado), nunca o passar do mouse
     const CTA = '.btn-hero,.btn-scale,.n-btn,.btn-solve,.btn-wa';
-    document.addEventListener('pointerdown', () => init(), { once: true, passive: true });
+    ['pointerdown', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, () => init(), { once: true, passive: true }));
     document.addEventListener('click', (e) => {
       const t = e.target.closest && e.target.closest(CTA + ',.bf-btn,.bf__close,.bf__back,.bf-act,.bf-opt,#close-privacidade');
       if (!t || t.disabled || t.getAttribute('aria-disabled') === 'true') return;
