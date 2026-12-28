@@ -64,6 +64,7 @@ Este repositório é o **site institucional** da agência: uma página única, r
 | **Briefing em etapas** | Janela de contato em passos, com máscara de telefone, sugestão de e-mail e ajuste automático acima do teclado do celular. |
 | **Seleção do que falta** | Chips que o visitante marca e que já seguem preenchidos no briefing. |
 | **Cursor próprio** | No computador, cursor com movimento "pesado" (inércia) e quatro estados: seta, mão, texto e bloqueado. |
+| **Sons discretos** | Efeitos sonoros sintetizados no navegador (sem arquivos de áudio) nos botões de chamada e na janela de briefing, só ao clicar e com volume baixo. Há um interruptor "Sons" no rodapé. |
 | **Animações discretas** | Entradas de 0,4 a 0,6 s, com intervalo curto entre itens. Quem ativa "reduzir movimento" no sistema vê tudo parado. |
 | **Mobile de verdade** | Layout pensado para o celular, sem rolagem horizontal, com barra de navegação inferior. |
 | **Credibilidade** | Rodapé com contato e localização, aviso de privacidade, ícone da aba, título e descrição para buscadores, dados estruturados e link para pular ao conteúdo. |
