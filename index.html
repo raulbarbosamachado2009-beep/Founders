@@ -1742,6 +1742,7 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
     };
     const S = {
       cta:    () => { tick(0, .32, 3000); thock(0, 220, 130, .4); },
+      soft:   () => { tick(0, .26, 2800); },
       press:  () => { tick(0, .45, 3000); thock(0, 190, 110, .42); },
       back:   () => { tick(0, .35, 2200); thock(0, 150, 90, .38); bell(440, .01, .3, .16); },
       next:   () => { bell(783.99, 0, .45, .26); bell(1174.66, .065, .65, .2); },
@@ -1765,6 +1766,7 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
       else if (t.classList.contains('bf-opt')) { if (e.target.tagName === 'INPUT' || e.target === t) play('select'); }
       else if (t.matches('.bf__close,#close-privacidade')) play('close');
       else if (t.matches('.bf__back,[data-back]')) play('back');
+      else if (t.matches('.bf-btn[type=submit]')) play('soft');
       else play('press');
     });
     const sw = document.getElementById('toggle-som');
@@ -2189,7 +2191,7 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
       if (i === 0) acceptGhost();
       if (!validate(form)) return;
       new FormData(form).forEach((v, k) => { bfData[k] = String(v).trim(); });
-      if (i < 2) { fx('next'); bfGo(i + 1); return; }
+      if (i < 2) { bfGo(i + 1); return; }
       const btn = document.getElementById('bf-finish');
       btn.disabled = true; btn.innerHTML = '<span class="bf-spin" aria-hidden="true"></span>Gerando…';
       setTimeout(() => {
