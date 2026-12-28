@@ -764,7 +764,7 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
 /* ---------- Responsivo ---------- */
 @media (max-width:820px){
   .hero{min-height:100vh;min-height:100svh}
-  .hero__inner{padding-bottom:84px}
+  .hero__inner{padding-bottom:32px}
   .s2__inner{grid-template-columns:minmax(0,1fr);padding:64px 24px 40px}
   .about{grid-column:1;grid-row:1}
   .media__frame{grid-row:2;margin-top:24px}
@@ -811,7 +811,8 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
   .s2__circle{width:95vw;right:-66vw;opacity:.85;background:radial-gradient(closest-side, rgba(240,214,110,0.7576) 0.00%, rgba(240,214,110,0.7571) 1.11%, rgba(240,214,110,0.7543) 2.84%, rgba(240,214,110,0.7478) 4.90%, rgba(240,214,110,0.7364) 7.23%, rgba(240,214,110,0.7191) 9.77%, rgba(240,214,110,0.6954) 12.50%, rgba(240,214,110,0.6646) 15.39%, rgba(240,214,110,0.6269) 18.43%, rgba(240,214,110,0.5824) 21.61%, rgba(240,214,110,0.5319) 24.91%, rgba(240,214,110,0.4765) 28.33%, rgba(240,214,110,0.4178) 31.86%, rgba(240,214,110,0.3578) 35.49%, rgba(240,214,110,0.2984) 39.23%, rgba(240,214,110,0.2419) 43.06%, rgba(240,214,110,0.1900) 46.98%, rgba(240,214,110,0.1444) 50.99%, rgba(240,214,110,0.1058) 55.08%, rgba(240,214,110,0.0745) 59.25%, rgba(240,214,110,0.0504) 63.49%, rgba(240,214,110,0.0326) 67.82%, rgba(240,214,110,0.0202) 72.21%, rgba(240,214,110,0.0119) 76.68%, rgba(240,214,110,0.0066) 81.21%, rgba(240,214,110,0.0035) 85.81%, rgba(240,214,110,0.0018) 90.48%, rgba(240,214,110,0.0008) 95.21%, rgba(240,214,110,0.0004) 100.00%, rgba(212,175,55,0) 100%);transform:translateY(-50%) scale(2.9008)}
   .s4__circle{width:130vw;top:auto;right:auto;left:50%;bottom:-95vw;opacity:.85;background:radial-gradient(closest-side, rgba(240,214,110,0.8930) 0.00%, rgba(240,214,110,0.8926) 1.11%, rgba(240,214,110,0.8903) 2.84%, rgba(240,214,110,0.8849) 4.90%, rgba(240,214,110,0.8753) 7.23%, rgba(240,214,110,0.8605) 9.77%, rgba(240,214,110,0.8397) 12.50%, rgba(240,214,110,0.8120) 15.39%, rgba(240,214,110,0.7767) 18.43%, rgba(240,214,110,0.7333) 21.61%, rgba(240,214,110,0.6818) 24.91%, rgba(240,214,110,0.6226) 28.33%, rgba(240,214,110,0.5568) 31.86%, rgba(240,214,110,0.4862) 35.49%, rgba(240,214,110,0.4133) 39.23%, rgba(240,214,110,0.3408) 43.06%, rgba(240,214,110,0.2717) 46.98%, rgba(240,214,110,0.2088) 50.99%, rgba(240,214,110,0.1541) 55.08%, rgba(240,214,110,0.1089) 59.25%, rgba(240,214,110,0.0735) 63.49%, rgba(240,214,110,0.0471) 67.82%, rgba(240,214,110,0.0287) 72.21%, rgba(240,214,110,0.0165) 76.68%, rgba(240,214,110,0.0090) 81.21%, rgba(240,214,110,0.0046) 85.81%, rgba(240,214,110,0.0022) 90.48%, rgba(240,214,110,0.0010) 95.21%, rgba(240,214,110,0.0004) 100.00%, rgba(212,175,55,0) 100%);transform:translateX(-50%) scale(2.5136)}
   /* menu no rodapé */
-  .nav{top:auto;bottom:calc(14px + env(safe-area-inset-bottom))}
+  /* no celular não há menu de navegação */
+  .nav{display:none}
   .hero__inner{padding-top:72px}
   .nav__ico{stroke-width:2.4}
   /* Projetos */
@@ -1274,6 +1275,8 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
 .q3__loc small{display:block;margin-top:6px;font:300 12.5px/1 var(--text);letter-spacing:.08em;color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.q3{--p:1!important}}
 
+/* celular e tablet estreito: sem menu de navegação */
+@media (max-width:820px){.nav{display:none !important}}
 </style>
 </head>
 <body>
