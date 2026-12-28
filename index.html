@@ -1703,8 +1703,8 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
     let ctx = null, on = true;
     try { on = localStorage.getItem('founders-som') !== 'off'; } catch (e) {}
     const AC = window.AudioContext || window.webkitAudioContext;
-    const FILE = { tap: 'tap', body: 'body', back: 'back', select: 'select', close: 'close', error: 'error', done: 'done' };
-    const VOL = { tap: .5, body: .5, back: .45, select: .42, close: .45, error: .45, done: .5 };
+    const FILE = { tap: 'tap', cta: 'cta', next: 'next', back: 'back', select: 'select', close: 'close', error: 'error', done: 'done' };
+    const VOL = { tap: .5, cta: .5, next: .5, back: .45, select: .42, close: .45, error: .45, done: .5 };
     const buf = {}, tags = {}, raw = {};
     // baixa os arquivos assim que a página carrega (são pequenos); decodifica no primeiro toque
     Object.keys(FILE).forEach(k => {
@@ -1736,9 +1736,9 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
     };
     // cada ação tem seu som; os botões de chamada e de avançar usam o toque principal
     const S = {
-      cta: () => shot('tap'), soft: () => shot('tap'), press: () => shot('tap'),
-      fine: () => shot('body'), back: () => shot('back'), select: () => shot('select'),
-      close: () => shot('close'), error: () => shot('error'), done: () => shot('done'), next: () => shot('body')
+      cta: () => shot('cta'), soft: () => shot('tap'), press: () => shot('tap'),
+      fine: () => shot('next'), back: () => shot('back'), select: () => shot('select'),
+      close: () => shot('close'), error: () => shot('error'), done: () => shot('done'), next: () => shot('next')
     };
     const play = (name) => {
       if (!on || !S[name]) return;
