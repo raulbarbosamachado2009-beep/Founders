@@ -730,7 +730,7 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
 /* entrada suave */
 @media (prefers-reduced-motion:no-preference){
   .rise{opacity:0;transform:translateY(14px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
-  .rise.d1{animation-delay:1.45s}.rise.d2{animation-delay:1.6s}
+  .rise.d1{animation-delay:.1s}.rise.d2{animation-delay:.22s}
   @keyframes rise{to{opacity:1;transform:none}}
 }
 
@@ -1177,10 +1177,8 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
   @keyframes goldSlide{to{background-position:100% 0}}
   .q3__fill{background-image:var(--gold-flow);background-size:300% 100%;background-position:0% 0;animation:goldSlide 8s ease-in-out infinite alternate}
   .q3__tl b{background-image:var(--gold-flow);background-size:300% 100%;animation:goldSlide 6s ease-in-out infinite alternate}
-  .hero .script{animation:goldT 7s ease-in-out infinite alternate}
-  @keyframes goldT{to{--t:1}}
+  .hero h1 .script{background-image:var(--gold-flow);background-size:300% 100%;background-position:0% 0;animation:goldSlide 7s ease-in-out infinite alternate}
 }
-.tw-c.g{background-position:calc(var(--off,0px) - var(--t) * var(--w2,0px)) 0}
 
 /* ── Animações discretas (400–600 ms, ease-out, ≤ 20 px; escalonado de 70 ms) ── */
 @media (prefers-reduced-motion:no-preference){
@@ -1233,19 +1231,6 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
 .q3__loc small{display:block;margin-top:6px;font:300 12.5px/1 var(--text);letter-spacing:.08em;color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.q3{--p:1!important}}
 
-/* Título da hero: escrito letra por letra (blur suave + subida, cursor que desliza) */
-#hero-title{position:relative}
-.tw-w{display:inline-block;white-space:nowrap}
-.tw-c{display:inline-block;visibility:hidden}
-.tw-c.g{padding:.16em .16em;margin:-.16em -.16em;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.tw-c.on{visibility:visible;animation:twIn .55s cubic-bezier(.22,1,.36,1) both}
-@keyframes twIn{from{opacity:0;filter:blur(9px);transform:translateY(.28em)}to{opacity:1;filter:blur(0);transform:none}}
-.tw-caret{position:absolute;left:0;top:0;width:.055em;height:.84em;border-radius:2px;background:#d4af37;box-shadow:0 0 16px rgba(212,175,55,.75);
-  opacity:0;pointer-events:none;transition:transform .09s linear,opacity .25s}
-.tw-caret.on{opacity:1}
-.tw-caret.idle{animation:twBlink 1s steps(1) infinite}
-.tw-caret.gone{opacity:0;animation:none}
-@keyframes twBlink{50%{opacity:0}}
 </style>
 </head>
 <body>
@@ -1277,7 +1262,7 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
 
     <div class="hero__inner">
       <div class="hero__copy">
-        <h1 id="hero-title">Aqui, quem decide o seu limite é <span class="script">Você</span> mesmo.</h1>
+        <h1 id="hero-title" class="rise">Aqui, quem decide o seu limite é <span class="script">Você</span> mesmo.</h1>
         <p class="sub rise d1">Sites, sistemas internos, automações e atendimento feitos sob medida para a sua empresa vender mais e perder menos tempo.</p>
         <div class="hero__cta rise d2">
           <a class="btn-hero" id="open-briefing-hero" href="#necessidade" role="button" aria-haspopup="dialog">Quero escalar</a>
@@ -1548,80 +1533,6 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
 
 <script>
 {
-
-  // Título da hero: escrito letra por letra
-  // Referências: Soft Blur In (21st.dev, entrada por letra com blur e subida) e Typewriter Effect Smooth
-  // (Aceternity, cursor que desliza). Cadência de ~30 ms por letra e duração total curta.
-  {
-    const h = document.getElementById('hero-title');
-    if (h && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      h.setAttribute('aria-label', h.textContent.trim().replace(/\s+/g, ' '));
-      const chars = [];
-      const GRAD = 'var(--gold-flow)';
-      const walk = node => [...node.childNodes].forEach(n => {
-        if (n.nodeType === 3) {
-          const f = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(tok => {
-            if (!tok) return;
-            if (/^\s+$/.test(tok)) { f.appendChild(document.createTextNode(' ')); return; }
-            const w = document.createElement('span');
-            w.className = 'tw-w'; w.setAttribute('aria-hidden', 'true');
-            const gold = !!(n.parentElement && n.parentElement.closest('.script'));
-            [...tok].forEach(ch => {
-              const sp = document.createElement('span');
-              sp.className = 'tw-c' + (gold ? ' g' : ''); sp.textContent = ch; sp._w = w;
-              chars.push(sp); w.appendChild(sp);
-            });
-            f.appendChild(w);
-          });
-          n.replaceWith(f);
-        } else if (n.nodeType === 1) walk(n);
-      });
-      walk(h);
-      const caret = document.createElement('i');
-      caret.className = 'tw-caret'; caret.setAttribute('aria-hidden', 'true');
-      h.appendChild(caret);
-      let i = 0, gen = 0, timer = 0;
-      // letras douradas: cada uma recebe a fatia certa do degradê da palavra
-      const gild = c => {
-        if (!c.classList.contains('g')) return;
-        const wr = c._w.getBoundingClientRect(), r = c.getBoundingClientRect();
-        c.style.backgroundImage = GRAD;
-        c.style.backgroundSize = (wr.width * 3) + 'px 100%';
-        c.style.setProperty('--off', (wr.left - r.left) + 'px');
-        c.style.setProperty('--w2', (wr.width * 2) + 'px');
-      };
-      addEventListener('resize', () => chars.forEach(gild));
-      const place = c => {
-        const hr = h.getBoundingClientRect(), r = c.getBoundingClientRect();
-        caret.style.transform = `translate(${(r.right - hr.left).toFixed(1)}px, ${(r.top - hr.top + r.height * .1).toFixed(1)}px)`;
-      };
-      const step = g => {
-        if (g !== gen) return;
-        if (i >= chars.length) {
-          caret.classList.add('idle');
-          timer = setTimeout(() => { if (g === gen) caret.classList.add('gone'); }, 1800);
-          return;
-        }
-        const c = chars[i++];
-        gild(c); c.classList.add('on'); place(c);
-        const ch = c.textContent;
-        timer = setTimeout(() => step(g), ch === ',' ? 170 : ch === ' ' ? 18 : 24 + Math.random() * 16);
-      };
-      const play = () => {
-        gen++; i = 0; clearTimeout(timer);
-        chars.forEach(c => c.classList.remove('on'));
-        caret.classList.remove('idle', 'gone', 'on');
-        const g = gen;
-        timer = setTimeout(() => {
-          if (g !== gen) return;
-          place(chars[0]); caret.style.transform = caret.style.transform; caret.classList.add('on');
-          step(g);
-        }, 350);
-      };
-      play();
-    }
-  }
 
   // Cursor Apple com movimento "pesado": segue o mouse com inércia
   {
