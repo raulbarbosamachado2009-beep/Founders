@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="480" viewBox="0 0 1280 480" role="img" aria-label="Founder's: Aqui, quem decide o seu limite é Você mesmo.">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0.35">
+      <stop offset="0" stop-color="#f6e7a8"/><stop offset=".28" stop-color="#e3c566"/><stop offset=".52" stop-color="#d4af37"/><stop offset=".78" stop-color="#b8902b"/><stop offset="1" stop-color="#e9cf7a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy="1.1" r=".75"><stop offset="0" stop-color="#d4af37" stop-opacity=".34"/><stop offset="1" stop-color="#d4af37" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vig" cx=".5" cy=".45" r=".8"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="m"><rect width="1280" height="480" fill="url(#fade)"/></mask>
+  </defs>
+  <rect width="1280" height="480" fill="#050505"/>
+  <g stroke="#d4af37" stroke-opacity=".10" stroke-width="1" mask="url(#m)"><line x1="0" y1="0" x2="-480" y2="480" /><line x1="80" y1="0" x2="-400" y2="480" /><line x1="160" y1="0" x2="-320" y2="480" /><line x1="240" y1="0" x2="-240" y2="480" /><line x1="320" y1="0" x2="-160" y2="480" /><line x1="400" y1="0" x2="-80" y2="480" /><line x1="480" y1="0" x2="0" y2="480" /><line x1="560" y1="0" x2="80" y2="480" /><line x1="640" y1="0" x2="160" y2="480" /><line x1="720" y1="0" x2="240" y2="480" /><line x1="800" y1="0" x2="320" y2="480" /><line x1="880" y1="0" x2="400" y2="480" /><line x1="960" y1="0" x2="480" y2="480" /><line x1="1040" y1="0" x2="560" y2="480" /><line x1="1120" y1="0" x2="640" y2="480" /><line x1="1200" y1="0" x2="720" y2="480" /><line x1="1280" y1="0" x2="800" y2="480" /><line x1="1360" y1="0" x2="880" y2="480" /><line x1="1440" y1="0" x2="960" y2="480" /><line x1="1520" y1="0" x2="1040" y2="480" /><line x1="1600" y1="0" x2="1120" y2="480" /><line x1="1680" y1="0" x2="1200" y2="480" /><line x1="1760" y1="0" x2="1280" y2="480" /><line x1="1840" y1="0" x2="1360" y2="480" /><line x1="-480" y1="0" x2="0" y2="480" /><line x1="-400" y1="0" x2="80" y2="480" /><line x1="-320" y1="0" x2="160" y2="480" /><line x1="-240" y1="0" x2="240" y2="480" /><line x1="-160" y1="0" x2="320" y2="480" /><line x1="-80" y1="0" x2="400" y2="480" /><line x1="0" y1="0" x2="480" y2="480" /><line x1="80" y1="0" x2="560" y2="480" /><line x1="160" y1="0" x2="640" y2="480" /><line x1="240" y1="0" x2="720" y2="480" /><line x1="320" y1="0" x2="800" y2="480" /><line x1="400" y1="0" x2="880" y2="480" /><line x1="480" y1="0" x2="960" y2="480" /><line x1="560" y1="0" x2="1040" y2="480" /><line x1="640" y1="0" x2="1120" y2="480" /><line x1="720" y1="0" x2="1200" y2="480" /><line x1="800" y1="0" x2="1280" y2="480" /><line x1="880" y1="0" x2="1360" y2="480" /><line x1="960" y1="0" x2="1440" y2="480" /><line x1="1040" y1="0" x2="1520" y2="480" /><line x1="1120" y1="0" x2="1600" y2="480" /><line x1="1200" y1="0" x2="1680" y2="480" /><line x1="1280" y1="0" x2="1760" y2="480" /><line x1="1360" y1="0" x2="1840" y2="480" /></g>
+  <rect width="1280" height="480" fill="url(#glow)"/>
+  <rect width="1280" height="480" fill="url(#vig)"/>
+  <g font-family="-apple-system,'SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif" text-anchor="middle">
+    <text x="640" y="196" font-size="30" font-weight="600" letter-spacing="14" fill="url(#g)">FOUNDER'S</text>
+    <text x="640" y="276" font-size="58" font-weight="600" letter-spacing="-1.6" fill="#ffffff">Aqui, quem decide o seu limite</text>
+    <text x="640" y="348" font-size="58" font-weight="600" letter-spacing="-1.6" fill="#ffffff">é <tspan font-family="Georgia,'Times New Roman',serif" font-style="italic" font-weight="400" font-size="66" fill="url(#g)">Você</tspan> mesmo.</text>
+    <text x="640" y="410" font-size="18" font-weight="300" letter-spacing="2" fill="#ffffff" fill-opacity=".55">Sites · Sistemas · Automações · Atendimento — direto de São Paulo</text>
+  </g>
+  <rect x="0" y="476" width="1280" height="4" fill="url(#g)"/>
+</svg>
