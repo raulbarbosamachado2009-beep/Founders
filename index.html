@@ -1183,6 +1183,9 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
 @media (prefers-reduced-motion:no-preference){
   .btn-hero,.btn-scale,.n-btn:not(:disabled){background-image:var(--gold-flow);background-size:300% 100%;background-position:0% 0;animation:goldSlide 7s ease-in-out infinite alternate}
   @keyframes goldSlide{to{background-position:100% 0}}
+  /* o brilho só anda enquanto o elemento está na tela (JS liga .gf-on); fora dela fica parado */
+  .btn-hero,.btn-scale,.n-btn,.q3__fill,.q3__tl b,.hero h1 .script{animation-play-state:paused}
+  .gf-on{animation-play-state:running !important}
   .q3__fill{background-image:var(--gold-flow);background-size:300% 100%;background-position:0% 0;animation:goldSlide 8s ease-in-out infinite alternate}
   .q3__tl b{background-image:var(--gold-flow);background-size:300% 100%;animation:goldSlide 6s ease-in-out infinite alternate}
   .hero h1 .script{background-image:var(--gold-flow);background-size:300% 100%;background-position:0% 0;animation:goldSlide 7s ease-in-out infinite alternate}
@@ -1766,6 +1769,14 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
     }
     return play;
   })();
+
+  // Brilho dourado: anima só o que está visível, para a página rolar leve
+  if ('IntersectionObserver' in window) {
+    const gio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('gf-on', e.isIntersecting)), { rootMargin: '40px' });
+    document.querySelectorAll('.btn-hero,.btn-scale,.n-btn,.q3__fill,.q3__tl b,.hero h1 .script').forEach(el => gio.observe(el));
+  } else {
+    document.querySelectorAll('.btn-hero,.btn-scale,.n-btn,.q3__fill,.q3__tl b,.hero h1 .script').forEach(el => el.classList.add('gf-on'));
+  }
 
   // Menu muda de cor quando sair do hero (para as próximas seções)
   const darkSections = [...document.querySelectorAll('[data-nav-dark]')];
