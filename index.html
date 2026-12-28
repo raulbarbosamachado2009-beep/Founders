@@ -1704,7 +1704,7 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
     try { on = localStorage.getItem('founders-som') !== 'off'; } catch (e) {}
     const AC = window.AudioContext || window.webkitAudioContext;
     const FILE = { tap: 'tap', cta: 'cta', next: 'next', back: 'back', select: 'select', close: 'close', error: 'error', done: 'done' };
-    const VOL = { tap: .5, cta: .5, next: .5, back: .45, select: .42, close: .45, error: .45, done: .5 };
+    const VOL = { tap: .5, cta: .85, next: .45, back: .45, select: .42, close: .45, error: .45, done: .5 };
     const buf = {}, tags = {}, raw = {};
     // baixa os arquivos assim que a página carrega (são pequenos); decodifica no primeiro toque
     Object.keys(FILE).forEach(k => {
