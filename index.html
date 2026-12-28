@@ -1165,7 +1165,7 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
 }
 
 
-/* ── Cursor Apple com movimento "pesado" (segue com inércia) ── */
+/* ── Cursor Apple (segue o mouse sem atraso) ── */
 .wcur{position:fixed;left:0;top:0;width:40px;height:40px;margin:0;padding:0;border:0;background:transparent center/40px 40px no-repeat;
   background-image:url(assets/cursor/arrow.png);background-image:-webkit-image-set(url(assets/cursor/arrow.png) 1x,url(assets/cursor/arrow@2x.png) 2x);
   pointer-events:none;opacity:0;overflow:visible;inset:auto;z-index:2147483647;will-change:transform;transition:opacity .15s}
@@ -1621,7 +1621,7 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
 <script>
 {
 
-  // Cursor Apple com movimento "pesado": segue o mouse com inércia
+  // Cursor Apple: segue o mouse sem atraso
   {
     const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
     if (fine && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -1646,17 +1646,16 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
         if (k) c.classList.add(k);
         state = k;
       };
-      const loop = () => {
-        x += (mx - x) * .22; y += (my - y) * .22;
+      // segue o mouse sem atraso (movimento normal, sem inércia)
+      const render = () => {
         const h = HOT[state] || HOT[''];
-        c.style.transform = `translate3d(${(x - h[0]).toFixed(2)}px,${(y - h[1]).toFixed(2)}px,0)`;
-        raf = (Math.abs(mx - x) > .05 || Math.abs(my - y) > .05) ? requestAnimationFrame(loop) : 0;
+        c.style.transform = `translate3d(${(mx - h[0]).toFixed(1)}px,${(my - h[1]).toFixed(1)}px,0)`;
       };
-      const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+      const kick = render;
       addEventListener('pointermove', e => {
         if (e.pointerType && e.pointerType !== 'mouse') return;
         mx = e.clientX; my = e.clientY;
-        if (!seen) { seen = true; x = mx; y = my; root.classList.add('has-wc'); c.classList.add('is-on'); }
+        if (!seen) { seen = true; root.classList.add('has-wc'); c.classList.add('is-on'); }
         setState(kind(e.target)); kick();
       }, { passive: true });
       document.addEventListener('pointerover', e => { setState(kind(e.target)); kick(); }, { passive: true });
