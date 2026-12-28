@@ -1743,13 +1743,14 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
     const S = {
       cta:    () => { tick(0, .32, 3000); thock(0, 220, 130, .4); },
       soft:   () => { tick(0, .26, 2800); },
+      fine:   () => { bell(2349.32, 0, .22, .13); bell(3135.96, .012, .32, .09); tick(0, .1, 6500); },
       press:  () => { tick(0, .45, 3000); thock(0, 190, 110, .42); },
       back:   () => { tick(0, .35, 2200); thock(0, 150, 90, .38); bell(440, .01, .3, .16); },
       next:   () => { bell(783.99, 0, .45, .26); bell(1174.66, .065, .65, .2); },
       select: () => { tick(0, .28, 4200); bell(1046.5, 0, .2, .2); },
       close:  () => { tick(0, .22, 2400); thock(0, 160, 95, .32); },
       error:  () => { thock(0, 170, 105, .5); bell(207.65, 0, .3, .1); },
-      done:   () => { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => bell(f, i * .075, 1.1, .26 - i * .02)); tick(0, .3, 3600); }
+      done:   () => { bell(783.99, 0, .45, .16); }
     };
     const play = (name) => {
       if (!on || !S[name]) return;
@@ -1766,7 +1767,8 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
       else if (t.classList.contains('bf-opt')) { if (e.target.tagName === 'INPUT' || e.target === t) play('select'); }
       else if (t.matches('.bf__close,#close-privacidade')) play('close');
       else if (t.matches('.bf__back,[data-back]')) play('back');
-      else if (t.matches('.bf-btn[type=submit]')) play('soft');
+      else if (t.id === 'bf-finish') play('soft');
+      else if (t.matches('.bf-btn[type=submit]')) play('fine');
       else play('press');
     });
     const sw = document.getElementById('toggle-som');
