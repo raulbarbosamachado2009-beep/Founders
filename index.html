@@ -1169,6 +1169,19 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
 }
 
 
+/* ── Dourado em movimento: o degradê desliza devagar dentro do elemento (background-position em vai e volta) ── */
+@property --t{syntax:'<number>';inherits:true;initial-value:0}
+:root{--gold-flow:linear-gradient(100deg,#e3c566 0%,#f6e7a8 12%,#d4af37 24%,#b8902b 34%,#e3c566 46%,#fff1bd 56%,#d4af37 67%,#b8902b 78%,#f6e7a8 90%,#e3c566 100%)}
+@media (prefers-reduced-motion:no-preference){
+  .btn-hero,.btn-scale,.n-btn:not(:disabled){background-image:var(--gold-flow);background-size:300% 100%;background-position:0% 0;animation:goldSlide 7s ease-in-out infinite alternate}
+  @keyframes goldSlide{to{background-position:100% 0}}
+  .q3__fill{background-image:var(--gold-flow);background-size:300% 100%;background-position:0% 0;animation:goldSlide 8s ease-in-out infinite alternate}
+  .q3__tl b{background-image:var(--gold-flow);background-size:300% 100%;animation:goldSlide 6s ease-in-out infinite alternate}
+  .hero .script{animation:goldT 7s ease-in-out infinite alternate}
+  @keyframes goldT{to{--t:1}}
+}
+.tw-c.g{background-position:calc(var(--off,0px) - var(--t) * var(--w2,0px)) 0}
+
 /* ── Animações discretas (400–600 ms, ease-out, ≤ 20 px; escalonado de 70 ms) ── */
 @media (prefers-reduced-motion:no-preference){
   .hero__bg{animation:bgSettle 2.4s cubic-bezier(.22,1,.36,1) both}
@@ -1544,7 +1557,7 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
     if (h && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       h.setAttribute('aria-label', h.textContent.trim().replace(/\s+/g, ' '));
       const chars = [];
-      const GRAD = 'linear-gradient(100deg,#f6e7a8 0%,#e3c566 30%,#d4af37 60%,#f1dc8e 100%)';
+      const GRAD = 'var(--gold-flow)';
       const walk = node => [...node.childNodes].forEach(n => {
         if (n.nodeType === 3) {
           const f = document.createDocumentFragment();
@@ -1574,8 +1587,9 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
         if (!c.classList.contains('g')) return;
         const wr = c._w.getBoundingClientRect(), r = c.getBoundingClientRect();
         c.style.backgroundImage = GRAD;
-        c.style.backgroundSize = wr.width + 'px 100%';
-        c.style.backgroundPosition = (wr.left - r.left) + 'px 0';
+        c.style.backgroundSize = (wr.width * 3) + 'px 100%';
+        c.style.setProperty('--off', (wr.left - r.left) + 'px');
+        c.style.setProperty('--w2', (wr.width * 2) + 'px');
       };
       addEventListener('resize', () => chars.forEach(gild));
       const place = c => {
