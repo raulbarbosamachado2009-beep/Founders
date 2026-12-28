@@ -140,7 +140,7 @@ Preto e grafite como base, branco para o texto e **dourado** como único destaqu
 
 **Founder's** · São Paulo, SP
 
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-(11)%2096461--7878-0a0a0a?style=for-the-badge&logo=whatsapp&logoColor=d4af37)](https://wa.me/5511964617878)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-(11)%2091962--5981-0a0a0a?style=for-the-badge&logo=whatsapp&logoColor=d4af37)](https://wa.me/5511919625981)
 
 Quer escalar o seu negócio? Fale com a gente.
 
