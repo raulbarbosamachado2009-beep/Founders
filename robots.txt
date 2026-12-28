@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://foundersclass.vercel.app/sitemap.xml
