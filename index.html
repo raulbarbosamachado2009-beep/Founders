@@ -1741,12 +1741,12 @@ textarea.bf-input{height:auto;min-height:88px;padding:12px 14px;line-height:1.45
       o.connect(a); a.connect(bus); o.start(t0); o.stop(t0 + .12);
     };
     const S = {
-      cta:    () => { tick(0, .5, 3600); thock(0, 200, 120, .5); bell(659.25, .005, .55, .34); bell(987.77, .075, .8, .26); },
+      cta:    () => { tick(0, .32, 3000); thock(0, 220, 130, .4); },
       press:  () => { tick(0, .45, 3000); thock(0, 190, 110, .42); },
       back:   () => { tick(0, .35, 2200); thock(0, 150, 90, .38); bell(440, .01, .3, .16); },
       next:   () => { bell(783.99, 0, .45, .26); bell(1174.66, .065, .65, .2); },
       select: () => { tick(0, .28, 4200); bell(1046.5, 0, .2, .2); },
-      close:  () => { tick(0, .3, 2600); bell(587.33, .01, .35, .2); bell(440, .08, .55, .17); },
+      close:  () => { tick(0, .22, 2400); thock(0, 160, 95, .32); },
       error:  () => { thock(0, 170, 105, .5); bell(207.65, 0, .3, .1); },
       done:   () => { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => bell(f, i * .075, 1.1, .26 - i * .02)); tick(0, .3, 3600); }
     };
